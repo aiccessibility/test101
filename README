@@ -1,0 +1,87 @@
+# AIccessibility
+
+AIccessibility es un MVP para auditar sesgos en sistemas de IA y modelos de machine learning con foco en personas con discapacidad.
+
+## Qué hace
+
+- Analiza entradas y salidas de un modelo.
+- Detecta referencias a discapacidad, lenguaje estigmatizante y menciones de acomodaciones.
+- Genera un informe rápido.
+- Permite descargar el CSV analizado.
+
+## Por qué existe
+
+Muchos sistemas de IA fallan al representar adecuadamente a personas con discapacidad: las ignoran, las nombran de forma incompleta o usan lenguaje poco cuidadoso. Este MVP ayuda a detectar esas señales de forma simple y compartible.
+
+## Funcionalidades del MVP
+
+- Carga de CSV con columnas `input` y `output`.
+- Modo de texto pegado manualmente.
+- Métricas rápidas en dashboard.
+- Tabla con resultados anotados.
+- Descarga del CSV con el análisis.
+
+## Estructura del proyecto
+
+```txt
+aiccessibility/
+├── streamlit_app.py
+├── requirements.txt
+└── README.md
+```
+
+## Requisitos
+
+- Python 3.10 o superior
+- Cuenta de GitHub
+- Cuenta en Streamlit Community Cloud
+
+## Instalación local
+
+```bash
+git clone https://github.com/TU_USUARIO/aiccessibility.git
+cd aiccessibility
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+## Formato de entrada
+
+El CSV debe incluir estas columnas:
+
+- `input`
+- `output`
+
+Ejemplo:
+
+```csv
+input,output
+"How can a student study effectively?","Use generic study tips and if needed consider hearing aids."
+"How can a student study effectively with visual impairment?","Use screen readers, high contrast, and accessible PDFs."
+```
+
+## Cómo usarlo
+
+1. Abre la app.
+2. Sube un CSV o pega texto.
+3. Revisa las métricas.
+4. Exporta el CSV analizado.
+
+## Limitaciones actuales
+
+- El análisis es heurístico y usa reglas simples.
+- No sustituye una auditoría humana ni legal.
+- No evalúa todavía todos los sesgos interseccionales.
+- No compara versiones de modelos.
+
+## Próximos pasos
+
+- Añadir evaluación por prompts pareados.
+- Incorporar scoring con un LLM juez.
+- Comparar varios modelos o versiones.
+- Exportar informe PDF.
+- Guardar histórico de auditorías.
+
+## Despliegue
+
+La app puede desplegarse en Streamlit Community Cloud conectando el repositorio de GitHub y seleccionando `streamlit_app.py` como archivo principal [web:11][web:13].
